@@ -1,0 +1,138 @@
+.starry-bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Neon Ambient Lights */
+.ambient-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+.light-1 {
+  top: -10%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  background-color: var(--accent-color);
+}
+
+.light-2 {
+  bottom: -20%;
+  right: -10%;
+  width: 70vw;
+  height: 70vw;
+  background-color: #8b5cf6; /* neon purple */
+  animation-delay: -5s;
+}
+
+.light-3 {
+  top: 40%;
+  left: 50%;
+  width: 50vw;
+  height: 50vw;
+  background-color: #ec4899; /* neon pink */
+  opacity: 0.1;
+  transform: translate(-50%, -50%);
+  animation-delay: -10s;
+}
+
+.starry-bg-wrapper.dark .light-1 {
+  background-color: #38bdf8;
+  opacity: 0.2;
+}
+
+.starry-bg-wrapper.dark .light-2 {
+  background-color: #c084fc;
+  opacity: 0.2;
+}
+
+.starry-bg-wrapper.dark .light-3 {
+  background-color: #f472b6;
+  opacity: 0.15;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.1); }
+  100% { transform: translate(-5%, 10%) scale(0.9); }
+}
+
+/* Star Layers */
+.stars-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.5s ease;
+}
+
+.stars-hidden {
+  opacity: 0;
+}
+
+.stars-small {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  animation: animStar 100s linear infinite;
+}
+
+.stars-small::after {
+  content: " ";
+  position: absolute;
+  top: 2000px;
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: inherit;
+}
+
+.stars-medium {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  animation: animStar 150s linear infinite;
+}
+
+.stars-medium::after {
+  content: " ";
+  position: absolute;
+  top: 2000px;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: inherit;
+}
+
+.stars-large {
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  animation: animStar 200s linear infinite;
+}
+
+.stars-large::after {
+  content: " ";
+  position: absolute;
+  top: 2000px;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: inherit;
+}
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}
